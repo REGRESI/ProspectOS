@@ -306,3 +306,12 @@ keine LinkedIn-Einladungen oder -Nachrichten.
 KI-Rückfall für unklare Firmennamen: Prüffunktion vorhanden (`checked_model_name`, Name muss
 wörtlich im Firmennamen stehen), aber nicht an Budget und Job-Warteschlange angeschlossen; unklare
 Namen bleiben deshalb unklar. Automatische Abfrage von Berufsregistern (Bedingungen ungeprüft).
+
+## Karriere-Netzwerk — 2026-12-03
+
+| Area | What works | Verification |
+| --- | --- | --- |
+| Import | Official LinkedIn connections export (ZIP or `Connections.csv`), notes preamble, German headers, comma/semicolon/tab, UTF-8/cp1252, dedup by profile URL, 10 MB / 30,000 rows | API tests incl. >256 KB body limit; E2E upload |
+| Classification | Deterministic sector (wealth, PE/VC, IB, asset management, consulting, Big Four, banks, other finance) and seniority rules; transparent priority factors | Unit tests with fictional examples |
+| Drafts | Template messages (direct ask, short call, referral, introduction) with du/Sie, user profile, visible placeholders; copy, open profile, status tracking, CSV export | Vitest + E2E |
+| Boundaries | Nothing stored server-side (count-only audit), no sending, no scraping, no AI calls; browser-local state per device | Endpoint test asserts no contacts created |

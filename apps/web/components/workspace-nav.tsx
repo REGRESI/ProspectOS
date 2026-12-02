@@ -1,5 +1,5 @@
 "use client";
-import { Building2, CheckCircle2, FlaskConical, PenLine, Settings, Users } from "lucide-react";
+import { Briefcase, Building2, CheckCircle2, FlaskConical, PenLine, Settings, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 /*
@@ -67,6 +67,12 @@ export const sections: Section[] = [
       { path: "/content/voice", label: "Schreibprofil" },
       { path: "/social/calendar", label: "Kalender" },
     ],
+  },
+  {
+    key: "career",
+    label: "Karriere",
+    icon: Briefcase,
+    tabs: [{ path: "/network", label: "Mein Netzwerk" }],
   },
   {
     key: "settings",

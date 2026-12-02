@@ -11,6 +11,7 @@ import { SetupCheck } from "./setup-check";
 import { AgentConsole } from "./agent-console";
 import { ContentPlanner } from "./content-planner";
 import { ICPBuilder } from "./icp-builder";
+import { CareerNetwork } from "./career-network";
 import { useEffect, useState, FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, CheckCircle2, ChevronRight, ChevronsUpDown, LogOut, Menu, Plus, X, Sun, Moon } from "lucide-react";
@@ -514,6 +515,9 @@ export default function WorkspaceApp() {
                   onNavigate={go}
                   onImport={() => setImportOpen(true)}
                 />
+              )}
+              {route === "/network" && workspace && session && (
+                <CareerNetwork base={base} workspaceId={workspace.id} csrf={session.csrf_token} notify={notify} />
               )}
               {route === "/today" && <TodayView base={base} write={write} onNavigate={go} />}
               {route === "/flows" && <FlowBuilderPage base={base} write={write} notify={notify} />}

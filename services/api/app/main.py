@@ -40,6 +40,7 @@ from app.models import (
     User,
     Workspace,
 )
+from app.network import parse_connections
 from app.observability import BodyLimitMiddleware
 from app.platform_models import Asset, Brand, PostMedia, PostRevision
 from app.platform_routes import register_platform_routes
@@ -577,6 +578,30 @@ def put_icp(
         "ICP aktualisiert; Scores werden anhand aktueller Regeln berechnet",
     )
     return body
+
+
+@app.post("/v1/workspaces/{ws}/network/analyze")
+def analyze_network(
+    ws: str,
+    file: UploadFile = File(...),
+    member=Depends(scope),
+    db: Session = Depends(db_session, scope="function"),
+):
+    """Classify the user's own LinkedIn connections export. Nothing is stored or sent."""
+    result = parse_connections(file.file.read(10 * 1024 * 1024 + 1))
+    audit(
+        db,
+        ws,
+        member.user_id,
+        "network_analyzed",
+        f"Karriere-Netzwerk ausgewertet: {result['total']} Kontakte, "
+        f"{result['relevant']} in Zielbranchen. Kontaktdaten nicht gespeichert.",
+    )
+    return {
+        **result,
+        "notice": "Quelle: eigener LinkedIn-Datenexport. Auswertung nur im Browser, "
+        "nichts gespeichert, nichts versendet.",
+    }
 
 
 @app.post("/v1/workspaces/{ws}/imports/preview")

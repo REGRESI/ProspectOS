@@ -1,0 +1,76 @@
+/* Karriere-Netzwerk: card list that works on phones and desktop alike. */
+.network-list {
+  display: flex;
+  flex-direction: column;
+}
+.network-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.network-person {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.network-person strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.network-person small {
+  font-size: 11px;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+.network-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+.network-score {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: right;
+}
+.network-score small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.network-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.network-actions select {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.network-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.network-filters select {
+  flex: 1 1 160px;
+}
+@media (min-width: 900px) {
+  .network-row {
+    grid-template-columns: minmax(0, 1fr) 70px 360px;
+  }
+  .network-actions {
+    grid-column: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+}

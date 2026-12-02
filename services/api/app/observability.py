@@ -17,6 +17,8 @@ class BodyLimitMiddleware:
             if path.endswith("/assets/upload")
             else (3 * 1024 * 1024 + 65536 if path.endswith("/imports/preview") else 256 * 1024)
         )
+        if path.endswith("/network/analyze"):
+            limit = 10 * 1024 * 1024 + 65536  # LinkedIn export ZIP or Connections.csv
         headers = dict(scope.get("headers", []))
         try:
             content_length = int(headers.get(b"content-length", b"0"))
